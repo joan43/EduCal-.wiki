@@ -75,16 +75,19 @@ ________________________________________________________________________________
 // Paquete donde se encuentra esta clase (DAO = Data Access Object)
 // "org.example.DAO" indica la ruta lógica del paquete dentro del proyecto.
 package org.example.DAO;
+
 // Importamos la clase Person del paquete model (para manipular objetos de tipo Persona)
 import org.example.model.Person;
+
 // Importamos librerías necesarias para conectarnos a la base de datos (JDBC)
 import java.sql.*;        //Incluye Connection, DriverManager, PreparedStatement, ResultSet, etc.
 import java.util.ArrayList;
 import java.util.List; 
+
 // Implementamos la clase PersonDAOH2Impl que cumple con la interfaz PersonDAO.
 // "H2" indica que la base de datos usada es H2 (una base de datos liviana, en memoria o en archivo).
-public class PersonDAOH2Impl implements PersonDAO{
 
+public class PersonDAOH2Impl implements PersonDAO{
 // Constantes con los datos de conexión a la base H2:
     private static final String URL = "jdbc:h2:./data/test";  // Ruta del archivo de base de datos
     private static final String USER = "sa";          // Usuario por defecto de H2
@@ -111,6 +114,7 @@ public class PersonDAOH2Impl implements PersonDAO{
             e.printStackTrace();
         }
     }
+
 // Método para guardar una persona en la base de datos
     // "Override" indica que este método sobrescribe el definido en la interfaz PersonDAO
     @Override
@@ -145,6 +149,7 @@ public class PersonDAOH2Impl implements PersonDAO{
         // Devolvemos el objeto persona (ya guardado)
         return person;
     }
+
 // Método que obtiene todas las personas guardadas en la base de datos
     @Override
     public List<Person> getAllPersons() {
